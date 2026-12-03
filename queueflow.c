@@ -133,12 +133,10 @@ void displayStack(const Stack *s) {
 int readChoice(void) {
     char line[32];
     char extra;
+    int choice;
 
     if (!fgets(line, sizeof(line), stdin)) return 6;
-    if (sscanf(line, " %d %c", &(int){0}, &extra) != 1) return -1;
-
-    int choice;
-    if (sscanf(line, "%d", &choice) != 1) return -1;
+    if (sscanf(line, " %d %c", &choice, &extra) != 1) return -1;
     return choice;
 }
 
