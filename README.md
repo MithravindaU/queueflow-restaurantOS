@@ -16,8 +16,8 @@ The system uses a **circular queue** to manage pending orders in First In, First
 - **Process Orders:** Process pending orders in the order they were placed.
 - **View Completed Orders:** Display completed orders, with the latest completion shown first.
 - **Retrieve the Last Completed Order:** Pop and retrieve the most recently completed order.
-- **Circular Queue:** Reuses available array positions to manage pending orders.
-- **Stack-Based History:** Demonstrates LIFO order retrieval.
+- **Circular Queue:** Reuses available array positions to manage pending orders, with full/empty checks.
+- **Stack-Based History:** Demonstrates LIFO retrieval and protects completed orders when history is full.
 - **Menu-Driven Interface:** Interact with the system through a simple console menu.
 
 ## 🧠 Data Structures Used
@@ -75,8 +75,18 @@ Replace `queueflow.c` with the actual name of your C source file if it differs.
 - Billing and receipt generation
 - Inventory and ingredient management
 - Order status tracking
-- Input validation and improved error handling
+- Input validation for menu choices and item names
+- Safe handling of full queue and completed-order history
 - Persistent storage so orders remain available after the program exits
+
+
+## Input handling and current limitations
+
+- Menu input is checked so non-numeric entries do not get treated as valid choices.
+- Empty item names are rejected, and item names are limited to 49 characters.
+- If the pending queue is full, a new order is rejected without consuming an order ID.
+- If completed-order history is full, processing pauses until an entry is retrieved. This prevents an order from being removed from the queue and then lost.
+- Orders are held in memory only. They are cleared when the program exits; persistent storage and billing are not implemented.
 
 ## 🎯 Learning Outcomes
 
