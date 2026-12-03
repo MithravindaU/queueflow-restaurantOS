@@ -150,12 +150,12 @@ int readItem(char item[ITEM_SIZE]) {
     if (len > 0 && item[len - 1] == '\n') {
         item[len - 1] = '\0';
     } else {
-        int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF) {
-            /* Discard the rest of an overlong line. */
+        int ch = getchar();
+        if (ch != '\n' && ch != EOF) {
+            while (ch != '\n' && ch != EOF) ch = getchar();
+            printf("Item name is too long (maximum %d characters).\\n", ITEM_SIZE - 1);
+            return 0;
         }
-        printf("Item name is too long (maximum %d characters).\n", ITEM_SIZE - 1);
-        return 0;
     }
 
     if (item[0] == '\0') {
